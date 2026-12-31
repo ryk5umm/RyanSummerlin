@@ -129,9 +129,12 @@ def statusChange(df):
 ##############################################################################
 
 def removeTask(df):
+
     remove_number = int(input('What task number to remove? '))
     print("\n")
-    df_removed = df.drop(index = remove_number)
+#    df_removed = df.drop(index = remove_number)
+
+    df = df[df.index != remove_number]
 
     print(f'Item {remove_number} has been removed!')
     print(df_removed)
