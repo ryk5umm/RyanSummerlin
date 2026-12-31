@@ -110,9 +110,9 @@ def editTask(df):
 def statusChange(df):
     task_number = int(input('Enter the number of the task you want to change status: '))
 
-    new_status = input("Edit status ('ready', 'complete', 'working', 'waiting'): ")
+    new_status = input("Edit status ('ready', 'done', 'working', 'waiting'): ")
 
-    if new_status == "ready" or new_status == "complete" or new_status == "working" or new_status == "waiting":
+    if new_status == "ready" or new_status == "done" or new_status == "working" or new_status == "waiting":
 
         df.at[int(task_number), "status"] = str(new_status)
         print("\n")
@@ -148,10 +148,8 @@ def removeTask(df):
 ##############################################################################
 
 def savetoarchive(df):
-    save_range = range(0, len(df))
-    for i in save_range:
-        if status == "done":
-
+    df = df[df.status != "done"]
+    df.to_csv('ArchiveList.csv', sep=',', index=False)
         
 
 #
