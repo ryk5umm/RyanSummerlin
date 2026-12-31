@@ -64,7 +64,6 @@ def newOperation(all_tasks):
         statusChange(all_tasks)
     elif operation == 'X' or operation == 'x':
         savetoarchive(all_tasks)
-        all_tasks.to_csv('TaskList.csv', sep=',', index=False)
         return
     else:
         newOperation(all_tasks)
@@ -150,6 +149,7 @@ def removeTask(df):
 def savetoarchive(df):
     df = df[df.status != "done"]
     df.to_csv('ArchiveList.csv', sep=',', index=False)
+    df.to_csv('TaskList.csv', sep=',', index=False)
         
 
 #
